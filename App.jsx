@@ -7,6 +7,7 @@ import Education from './Education'
 import Skills from './Skills'
 import Contact from './Contact'
 import Experience from './Experience'
+import AILab from './AILab'
 import StarsBackground from './StarsBackground'
 
 // ─── SCREENS ──────────────────────────────────────────────────────────────────
@@ -24,6 +25,7 @@ export default function App() {
     skills: <Skills onBack={goBack} onNavigate={goTo} />,
     contact: <Contact onBack={goBack} onNavigate={goTo} />,
     experience: <Experience onBack={goBack} onNavigate={goTo} />,
+    ailab: <AILab onBack={goBack} onNavigate={goTo} />,
   }
 
   return (

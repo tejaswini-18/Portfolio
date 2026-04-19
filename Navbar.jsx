@@ -6,6 +6,7 @@
 
 const NAV_LINKS = [
     { key: 'projects', label: 'Projects' },
+    { key: 'ailab', label: 'AI Lab' },
     { key: 'education', label: 'Education' },
     { key: 'skills', label: 'Skills' },
     { key: 'contact', label: 'Contact' },

@@ -2,24 +2,36 @@ import { motion } from 'framer-motion'
 import TetrisPiece from './TetrisPiece'
 
 // ── Cell size (px) ────────────────────────────────────────────────────────────
-const CELL = 60 // 60 px per block unit
+const CELL = 90 // 90 px per block unit
 
-// ── Pre-planned 4×4 tiling — all 16 cells covered, zero gaps or overlaps ─────
+// ── Pre-planned 4×5 tiling — all cells covered, zero gaps or overlaps ─────────
 //
 //   Col:  0  1  2  3
 //   Row 0: P  P  E  E
 //   Row 1: P  S  E  E
 //   Row 2: P  S  C  C
 //   Row 3: S  S  C  C
+//   Row 4: A  A  A  A
 //
-// P = Projects  (J-piece, purple)
-// E = Education (O-piece, orange)
-// S = Skills    (L-piece, green )
-// C = Contact   (O-piece, red   )
+// P = Projects   (J-piece, purple)
+// E = Education  (O-piece, orange)
+// S = Skills     (L-piece, green )
+// C = Contact    (O-piece, red   )
+// A = AI Lab     (I-piece, cyan  )
 //
-// Drop order: bottom-up  → C first, then S, then E, then P
+// Drop order: bottom-up  → A first, then C, then S, then E, then P
 // ─────────────────────────────────────────────────────────────────────────────
 const PIECES = [
+  {
+    label: 'AI Lab',
+    section: 'ailab',
+    color: '#00d9ff',
+    cells: [
+      { col: 0, row: 4 }, { col: 1, row: 4 }, { col: 2, row: 4 }, { col: 3, row: 4 },
+    ],
+    delay: 0,
+    labelOffsetY: 0,
+  },
   {
     label: 'Contact',
     section: 'contact',
@@ -28,7 +40,7 @@ const PIECES = [
       { col: 2, row: 2 }, { col: 3, row: 2 },
       { col: 2, row: 3 }, { col: 3, row: 3 },
     ],
-    delay: 0,
+    delay: 400,
   },
   {
     label: 'Skills',
@@ -39,7 +51,7 @@ const PIECES = [
       { col: 1, row: 2 },
       { col: 0, row: 3 }, { col: 1, row: 3 },
     ],
-    delay: 600,
+    delay: 800,
     labelOffsetY: 30,
   },
   {
@@ -61,7 +73,7 @@ const PIECES = [
       { col: 0, row: 1 },
       { col: 0, row: 2 },
     ],
-    delay: 1800,
+    delay: 1600,
   },
 ]
 
@@ -69,12 +81,12 @@ export default function BubbleMenu({ onSelect }) {
   const W = window.innerWidth
   const H = window.innerHeight
 
-  const gridW = 4 * CELL   // 240 px
-  const gridH = 4 * CELL   // 240 px
+  const gridW = 4 * CELL   // 360 px
+  const gridH = 5 * CELL   // 450 px (expanded to 5 rows)
 
-  // Centre the assembled rectangle horizontally; rest at 42 % of screen height
+  // Centre the assembled rectangle horizontally and slightly above vertical center
   const gridLeft = Math.round(W / 2 - gridW / 2)
-  const gridTop = Math.round(H * 0.38)
+  const gridTop = Math.round(H * 0.45 - gridH / 2)
 
   return (
     <motion.div
@@ -101,8 +113,8 @@ export default function BubbleMenu({ onSelect }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.25 }}
         style={{
-          position: 'absolute',
-          top: 36,
+          position: 'fixed',
+          top: 80,
           left: '50%',
           transform: 'translateX(-50%)',
           whiteSpace: 'nowrap',
@@ -112,6 +124,7 @@ export default function BubbleMenu({ onSelect }) {
           color: 'var(--txt3)',
           textTransform: 'uppercase',
           zIndex: 25,
+          pointerEvents: 'none',
         }}
       >
         ▲ SELECT A BLOCK ▲
